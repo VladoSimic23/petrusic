@@ -10,6 +10,7 @@ import {
   getCompletedBuildings,
 } from "../../../sanity/lib/buildings";
 import { getFooterContact } from "../../../sanity/lib/footer";
+import { siteUrl } from "../../site";
 import {
   ProjectBodyContent,
   ProjectHeroImage,
@@ -138,6 +139,7 @@ async function BuildingContent({ params }: PageProps) {
     description: building.description,
     image: building.image.src,
     address: building.location,
+    url: new URL(`/izgradeni-objekti/${building.slug}`, siteUrl).toString(),
   };
 
   return (

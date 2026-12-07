@@ -5,6 +5,7 @@ import { getAktualnosti } from "../../sanity/lib/aktualnosti";
 export const metadata: Metadata = {
   title: "Aktualnosti i novosti | Petrušić gradnja",
   description: "Novosti, obavijesti i aktualnosti iz Petrušić gradnje.",
+  alternates: { canonical: "/aktualnosti" },
 };
 
 export default async function AktualnostiPage() {

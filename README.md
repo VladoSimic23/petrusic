@@ -11,7 +11,7 @@ Frontend i Studio imaju zasebne `package-lock.json` datoteke i instalacije. To o
 
 ## Lokalni razvoj
 
-Potrebni su Node.js 20.9 ili noviji i npm.
+Potrebni su Node.js 22.12 ili noviji i npm.
 
 1. U korijenu repozitorija instaliraj ovisnosti:
 

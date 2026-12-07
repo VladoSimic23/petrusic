@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Petrušić Gradnja">
+  <defs>
+    <linearGradient id="pg-gold" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4E2BE"/>
+      <stop offset=".45" stop-color="#D6B585"/>
+      <stop offset="1" stop-color="#9A7647"/>
+    </linearGradient>
+  </defs>
+  <path fill-rule="evenodd" fill="url(#pg-gold)" d="M33 16L65 4V90H33ZM38 24h9.5v6h-9.5ZM50.5 24h9.5v6h-9.5ZM38 34.4h9.5v6h-9.5ZM50.5 34.4h9.5v6h-9.5ZM38 44.8h9.5v6h-9.5ZM50.5 44.8h9.5v6h-9.5ZM38 55.2h9.5v6h-9.5ZM50.5 55.2h9.5v6h-9.5ZM38 65.6h9.5v6h-9.5ZM50.5 65.6h9.5v6h-9.5ZM38 76h9.5v6h-9.5ZM50.5 76h9.5v6h-9.5ZM69 34h23v56h-23ZM73 41h15v6h-15ZM73 51.4h15v6h-15ZM73 61.8h15v6h-15ZM73 72.2h15v6h-15ZM8 50h21v40h-21ZM12 57h13v6h-13ZM12 67.4h13v6h-13ZM12 77.8h13v6h-13ZM2 93h96v4h-96Z"/>
+</svg>

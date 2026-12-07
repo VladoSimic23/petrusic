@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
@@ -109,13 +110,22 @@ export default function SiteHeader() {
           }
           onClick={closeMenu}
         >
-          <span className="brand__mark" aria-hidden="true">
-            P
-          </span>
-          <span className="brand__name">
-            <span className="brand__title">PETRUŠIĆ</span>
-            <span className="brand__subtitle">GRADNJA</span>
-          </span>
+          <Image
+            className="brand__logo-mark"
+            src="/logo-mark.svg"
+            alt=""
+            width={100}
+            height={100}
+            loading="eager"
+          />
+          <Image
+            className="brand__logo-text"
+            src="/logo-text.svg"
+            alt=""
+            width={260}
+            height={76}
+            loading="eager"
+          />
         </Link>
 
         <button

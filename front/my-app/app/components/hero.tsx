@@ -1,7 +1,15 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "framer-motion";
 import { useLanguage } from "./language-provider";
 
 export type CallToAction = {
@@ -41,18 +49,63 @@ export default function Hero({
   english,
 }: HeroContent) {
   const { language } = useLanguage();
+  const reducedMotion = useReducedMotion() === true;
+  const scanProgress = useMotionValue(0);
+  const eyebrowOpacity = useTransform(scanProgress, [0.14, 0.31], [0, 1]);
+  const eyebrowY = useTransform(scanProgress, [0.14, 0.31], [14, 0]);
+  const titleOpacity = useTransform(scanProgress, [0.28, 0.5], [0, 1]);
+  const titleY = useTransform(scanProgress, [0.28, 0.5], [20, 0]);
+  const descriptionOpacity = useTransform(
+    scanProgress,
+    [0.43, 0.64],
+    [0, 1],
+  );
+  const descriptionY = useTransform(scanProgress, [0.43, 0.64], [16, 0]);
+  const ctaOpacity = useTransform(scanProgress, [0.57, 0.76], [0, 1]);
+  const ctaY = useTransform(scanProgress, [0.57, 0.76], [14, 0]);
+  const footerOpacity = useTransform(scanProgress, [0.69, 0.87], [0, 1]);
+  const footerY = useTransform(scanProgress, [0.69, 0.87], [12, 0]);
   const translated = language === "en" ? english : undefined;
-  eyebrow = translated?.eyebrow || eyebrow;
-  title = translated?.title || title;
-  highlightedTitle = translated?.highlightedTitle || highlightedTitle;
-  description = translated?.description || description;
-  primaryCta = translated?.primaryCta || primaryCta;
-  stat = translated?.stat || stat;
-  footerNote = translated?.footerNote || footerNote;
-  const hasFooter = stat?.value || footerNote;
+
+  const eyebrowText =
+    translated?.eyebrow || eyebrow || "Izgradnja i prodaja stambenih zgrada";
+  const titleText = translated?.title || title || "Dom koji traje.";
+  const highlightedText =
+    translated?.highlightedTitle ||
+    highlightedTitle ||
+    "Vrijednost koja raste.";
+  const descriptionText =
+    translated?.description ||
+    description ||
+    "Promišljena gradnja, kvalitetne lokacije i prostor za život po vašoj mjeri.";
+  const cta = translated?.primaryCta ||
+    primaryCta || { label: "Istražite projekte", href: "#projekti" };
+  const statValue = translated?.stat?.value || stat?.value || "30";
+  const statLabel =
+    translated?.stat?.label || stat?.label || "godina iskustva";
+  const slogan =
+    translated?.footerNote ||
+    footerNote ||
+    "Gradimo promišljeno. Živimo kvalitetnije.";
+
+  useEffect(() => {
+    scanProgress.set(0);
+
+    if (reducedMotion) {
+      scanProgress.set(1);
+      return;
+    }
+
+    const controls = animate(scanProgress, 1, {
+      duration: 3,
+      ease: "linear",
+    });
+
+    return () => controls.stop();
+  }, [reducedMotion, scanProgress]);
 
   return (
-    <section className="hero" id="naslovna" aria-labelledby="hero-title">
+    <section id="naslovna" aria-labelledby="hero-title" className="hero">
       <Image
         src={backgroundImage.src}
         alt={backgroundImage.alt ?? ""}
@@ -70,57 +123,69 @@ export default function Hero({
         }
       />
       <div className="hero__overlay" aria-hidden="true" />
-
       <div className="hero__content">
-        {eyebrow && (
-          <p className="eyebrow">
-            <span className="eyebrow__line" />
-            {eyebrow}
-          </p>
-        )}
-        <h1
+        <motion.p
+          className="eyebrow"
+          style={{
+            opacity: eyebrowOpacity,
+            y: eyebrowY,
+            willChange: reducedMotion ? "auto" : "transform, opacity",
+          }}
+        >
+          <span className="eyebrow__line" aria-hidden="true" />
+          {eyebrowText}
+        </motion.p>
+        <motion.h1
           id="hero-title"
           style={{
             fontFamily: "Georgia, Times New Roman, serif",
             fontStyle: "italic",
+            opacity: titleOpacity,
+            y: titleY,
+            willChange: reducedMotion ? "auto" : "transform, opacity",
           }}
         >
-          {title}
-          {highlightedTitle && (
-            <>
-              <br />
-              <span>{highlightedTitle}</span>
-            </>
-          )}
-        </h1>
-        {description && <p className="hero__description">{description}</p>}
-        {primaryCta && (
-          <Link className="button button--primary" href={primaryCta.href}>
-            {primaryCta.label}
+          {titleText}
+          <br />
+          <span>{highlightedText}</span>
+        </motion.h1>
+        <motion.p
+          className="hero__description"
+          style={{
+            opacity: descriptionOpacity,
+            y: descriptionY,
+            willChange: reducedMotion ? "auto" : "transform, opacity",
+          }}
+        >
+          {descriptionText}
+        </motion.p>
+        <motion.div
+          style={{
+            opacity: ctaOpacity,
+            y: ctaY,
+            willChange: reducedMotion ? "auto" : "transform, opacity",
+          }}
+        >
+          <Link href={cta.href} className="button button--primary">
+            {cta.label}
             <span aria-hidden="true">↗</span>
           </Link>
-        )}
+        </motion.div>
       </div>
-
-      {hasFooter && (
-        <div className="hero__footer">
-          {stat?.value && (
-            <div className="hero__stat">
-              <span className="hero__stat-number">{stat.value}</span>
-              {stat.label && (
-                <span className="hero__stat-label">{stat.label}</span>
-              )}
-            </div>
-          )}
-          {footerNote && (
-            <span className="hero__footer-note">{footerNote}</span>
-          )}
-          {/* <div className="hero__scroll-cue" aria-hidden="true">
-            <span className="hero__scroll-cue-icon">↓</span>
-            <span className="hero__scroll-cue-line" />
-          </div> */}
+      <motion.div
+        className="hero__footer"
+        style={{
+          opacity: footerOpacity,
+          y: footerY,
+          willChange: reducedMotion ? "auto" : "transform, opacity",
+        }}
+      >
+        <div className="hero__stat">
+          <span className="hero__stat-number">{statValue}</span>
+          <span className="hero__stat-label">{statLabel}</span>
         </div>
-      )}
+        <span className="hero__footer-note">{slogan}</span>
+      </motion.div>
     </section>
   );
 }

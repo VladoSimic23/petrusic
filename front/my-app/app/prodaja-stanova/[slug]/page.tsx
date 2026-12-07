@@ -17,7 +17,7 @@ import {
   getProjectBySlug,
   getProjectsForSale,
 } from "../../../sanity/lib/projects";
-//import FirstPersonApartmentWalkthrough from "@/app/components/FirstPersonApartmentWalkthrough";
+import FirstPersonApartmentWalkthrough from "@/app/components/FirstPersonApartmentWalkthrough";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -40,6 +40,7 @@ export async function generateMetadata({
     description:
       project.seo?.description ||
       `${project.title}, ${project.location}. Pregledajte detalje projekta, galeriju fotografija i informacije o lokaciji.`,
+    alternates: { canonical: `/prodaja-stanova/${project.slug}` },
     ...(project.seo?.image || project.image.src
       ? {
           openGraph: {
@@ -224,9 +225,9 @@ async function ProjectDetailContent({ params }: PageProps) {
           showDesktopLightboxArrows
         />
       ) : null}
-      {/* {project.slug === "stambeno-poslovna-zgrada-centar" ? (
+      {project.slug === "stambeno-poslovna-zgrada-centar" ? (
         <FirstPersonApartmentWalkthrough />
-      ) : null} */}
+      ) : null}
       {project.body.length ? (
         <section
           className="project-detail__story project-detail__wrap"

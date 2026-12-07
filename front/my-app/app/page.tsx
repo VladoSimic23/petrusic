@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AboutSection from "./components/about-section";
 import FaqSection from "./components/faq-section";
 import Hero from "./components/hero";
-import HomepageMotion from "./components/homepage-motion";
+import PageMotion from "./components/page-motion";
 import InfoSection from "./components/info-section";
 import LatestNewsSection from "./components/latest-news-section";
 import ProjectsSection from "./components/projects-section";
@@ -27,7 +27,17 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...(title && { title }),
     ...(description && { description }),
-    ...(image && { openGraph: { images: [image] } }),
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      siteName: "Petrušić gradnja",
+      title: title ?? "Petrušić gradnja | Izgradnja i prodaja stambenih zgrada",
+      description:
+        description ??
+        "Petrušić gradnja spaja 30 godina iskustva s kvalitetnom izgradnjom stambenih zgrada. Otkrijte aktualne projekte i stanove u prodaji.",
+      url: "/",
+      ...(image && { images: [image] }),
+    },
   };
 }
 
@@ -41,7 +51,7 @@ export default async function Page() {
   return (
     <>
       <main>
-        <HomepageMotion />
+        <PageMotion />
         <Hero {...(page?.hero ?? heroContent)} />
         <ProjectsSection {...(page?.projects ?? projectsContent)} />
         <AboutSection
