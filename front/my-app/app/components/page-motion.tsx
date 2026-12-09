@@ -59,11 +59,7 @@ export default function PageMotion() {
       target.style.setProperty("--motion-delay", `${Math.min(index, 4) * 90}ms`);
       target.classList.add("motion-reveal");
 
-      if (
-        target.matches("#projekti .projects-showcase, #kontakt .contact-section__map")
-      ) {
-        target.classList.add("motion-reveal--image");
-      } else if (target.matches("#arhiva .reference-step")) {
+      if (target.matches("#arhiva .reference-step")) {
         target.classList.add("motion-reveal--side");
       } else if (
         target.matches(
@@ -96,7 +92,6 @@ export default function PageMotion() {
         target.classList.remove(
           "motion-reveal",
           "motion-revealed",
-          "motion-reveal--image",
           "motion-reveal--side",
           "motion-reveal--card",
         );
