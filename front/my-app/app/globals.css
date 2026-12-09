@@ -8714,18 +8714,6 @@ button {
     transform: none;
   }
 
-  .homepage-motion-ready .motion-reveal--image {
-    clip-path: inset(0 0 100% 0);
-    transition:
-      clip-path 1100ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .homepage-motion-ready .motion-reveal--image.motion-revealed {
-    clip-path: inset(0);
-  }
-
   .homepage-motion-ready .motion-reveal--side {
     transform: translate3d(42px, 0, 0) scale(0.985);
   }
