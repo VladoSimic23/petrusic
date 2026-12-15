@@ -13,7 +13,7 @@ const links = [
     href: "/prodaja-stanova",
   },
   {
-    label: { hr: "Izgrađeni objekti", en: "Completed projects" },
+    label: { hr: "Reference", en: "References" },
     href: "/izgradeni-objekti",
   },
   { label: { hr: "Aktualnosti", en: "News" }, href: "/aktualnosti" },

@@ -1,4 +1,5 @@
 import { defineQuery } from "next-sanity";
+import { REFERENCE_CITY_PROJECTION } from "./reference-projection";
 
 export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   "seo": seo{
@@ -66,26 +67,13 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
   },
   "completedProjects": sections[_type == "completedProjects"][0]{
     eyebrow,
+    eyebrowEn,
     title,
+    titleEn,
+    description,
+    descriptionEn,
     viewAllLink{label, href},
-    "projects": projects[@->_type == "completedBuilding"]->{
-      _id,
-      title,
-      titleEn,
-      "slug": slug.current,
-      location,
-      locationEn,
-      completionYear,
-      apartmentCount,
-      shortDescription,
-      shortDescriptionEn,
-      "image": image{
-        "src": asset->url,
-        "alt": alt,
-        altEn,
-        "hotspot": hotspot{x, y}
-      }
-    }
+    "cities": cities[]->${REFERENCE_CITY_PROJECTION}
   },
   "newsSection": newsSection{
     eyebrow,
@@ -171,6 +159,7 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     description,
     descriptionEn,
     email,
+    "people": people[]{_key, name, role, roleEn, phone, whatsapp, viber},
     phone,
     whatsapp,
     viber,

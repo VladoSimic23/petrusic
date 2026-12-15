@@ -76,44 +76,10 @@ export const referencesContent: ReferencesContent = {
   eyebrow: "Naše reference",
   title: "Naša ostvarenja",
   viewAllLink: {
-    label: "Pogledaj sve izgrađene objekte",
+    label: "Pogledaj sve reference",
     href: "/izgradeni-objekti",
   },
-  projects: [
-    {
-      _id: "demo-reference-1",
-      title: "Zgrada 1",
-      slug: "zgrada-1",
-      location: "Grude",
-      completionYear: 2022,
-      apartmentCount: 24,
-      description:
-        "Moderni stambeni objekt s urednim rasporedom stanova i visokim standardom završetka.",
-      image: { src: "/images/hero.webp", alt: "Zgrada 1" },
-    },
-    {
-      _id: "demo-reference-2",
-      title: "Zgrada 2",
-      slug: "zgrada-2",
-      location: "Makarska",
-      completionYear: 2021,
-      apartmentCount: 18,
-      description:
-        "Objekt s detaljno promišljenom distribucijom apartmana i kvalitetnim vanjskim rješenjima.",
-      image: { src: "/images/hero.webp", alt: "Zgrada 2" },
-    },
-    {
-      _id: "demo-reference-3",
-      title: "Zgrada 3",
-      slug: "zgrada-3",
-      location: "Split",
-      completionYear: 2024,
-      apartmentCount: 32,
-      description:
-        "Novi standard gradnje s fokusom na funkcionalnost, svjetlost i kvalitetu življenja.",
-      image: { src: "/images/hero.webp", alt: "Zgrada 3" },
-    },
-  ],
+  cities: [],
 };
 
 export const faqContent: FaqContent = {

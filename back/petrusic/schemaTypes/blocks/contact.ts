@@ -1,5 +1,5 @@
 import {EnvelopeIcon} from '@sanity/icons/Envelope'
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const contact = defineType({
   name: 'contact',
@@ -47,29 +47,38 @@ export const contact = defineType({
     }),
     defineField({
       name: 'email',
-      title: 'E-mail adresa',
+      title: 'E-mail firme',
       type: 'email',
     }),
     defineField({
+      name: 'people',
+      title: 'Kontakt osobe',
+      description:
+        'Osobe koje kupci mogu nazvati, npr. dvije osobe iz prodaje. Za svaku osobu možete uključiti WhatsApp i Viber.',
+      type: 'array',
+      of: [defineArrayMember({type: 'contactPerson'})],
+      validation: (rule) => rule.max(4),
+    }),
+    defineField({
       name: 'phone',
-      title: 'Broj telefona',
-      description: 'Unesite broj s pozivnim brojem države, npr. +387...',
+      title: 'Broj telefona (staro polje)',
       type: 'string',
-      validation: (rule) => rule.max(40),
+      deprecated: {reason: 'Koristite „Kontakt osobe”.'},
+      hidden: ({value}) => !value,
     }),
     defineField({
       name: 'whatsapp',
-      title: 'WhatsApp broj',
-      description: 'Unesite međunarodni broj s pozivnim brojem države.',
+      title: 'WhatsApp broj (staro polje)',
       type: 'string',
-      validation: (rule) => rule.max(40),
+      deprecated: {reason: 'Koristite „Kontakt osobe”.'},
+      hidden: ({value}) => !value,
     }),
     defineField({
       name: 'viber',
-      title: 'Viber broj',
-      description: 'Unesite međunarodni broj s pozivnim brojem države.',
+      title: 'Viber broj (staro polje)',
       type: 'string',
-      validation: (rule) => rule.max(40),
+      deprecated: {reason: 'Koristite „Kontakt osobe”.'},
+      hidden: ({value}) => !value,
     }),
     defineField({
       name: 'address',
@@ -131,19 +140,18 @@ export const contact = defineType({
       if (!value || typeof value !== 'object') return true
       const channels = value as {
         email?: string
+        people?: unknown[]
         phone?: string
-        whatsapp?: string
-        viber?: string
       }
-      return channels.email || channels.phone || channels.whatsapp || channels.viber
+      return channels.email || channels.people?.length || channels.phone
         ? true
-        : 'Unesite barem jedan kontaktni kanal: e-mail, telefon, WhatsApp ili Viber.'
+        : 'Unesite e-mail firme ili barem jednu kontakt osobu.'
     }),
   preview: {
-    select: {title: 'title', email: 'email', phone: 'phone'},
-    prepare: ({title, email, phone}) => ({
+    select: {title: 'title', email: 'email', name: 'people.0.name'},
+    prepare: ({title, email, name}) => ({
       title: title || 'Kontakt',
-      subtitle: email || phone || 'Dodajte kontaktne podatke',
+      subtitle: [email, name].filter(Boolean).join(' · ') || 'Dodajte kontaktne podatke',
     }),
   },
 })

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAktualnosti } from "../sanity/lib/aktualnosti";
-import { getCompletedBuildings } from "../sanity/lib/buildings";
+import { getReferenceCities } from "../sanity/lib/references";
 import { getProjectsForSale } from "../sanity/lib/projects";
 import { siteUrl } from "./site";
 
@@ -13,9 +13,9 @@ type SitemapPage = {
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [projects, buildings, news] = await Promise.all([
+  const [projects, cities, news] = await Promise.all([
     getProjectsForSale(),
-    getCompletedBuildings(),
+    getReferenceCities(),
     getAktualnosti(),
   ]);
 
@@ -30,8 +30,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
-    ...buildings.map((building) => ({
-      path: `/izgradeni-objekti/${building.slug}`,
+    ...cities.map((city) => ({
+      path: `/izgradeni-objekti/${city.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),

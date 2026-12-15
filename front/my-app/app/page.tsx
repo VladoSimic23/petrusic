@@ -19,6 +19,7 @@ import {
 } from "./content/home";
 import { getHomePage } from "../sanity/lib/home";
 import { getAktualnosti } from "../sanity/lib/aktualnosti";
+import { getReferenceCities } from "../sanity/lib/references";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getHomePage();
@@ -42,11 +43,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [page, aktualnosti] = await Promise.all([
+  const [page, aktualnosti, cities] = await Promise.all([
     getHomePage(),
     getAktualnosti(),
+    getReferenceCities(),
   ]);
-  const references = page?.references ?? referencesContent;
+  const referencesBlock = page?.references ?? referencesContent;
+  const references = {
+    ...referencesBlock,
+    cities: (referencesBlock.cities.length ? referencesBlock.cities : cities).slice(0, 4),
+  };
 
   return (
     <>
