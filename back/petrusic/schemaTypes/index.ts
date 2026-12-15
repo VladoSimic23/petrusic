@@ -10,8 +10,9 @@ import {stats} from './blocks/stats'
 import {homePage} from './documents/homePage'
 import {aboutPage} from './documents/aboutPage'
 import {project} from './documents/project'
-import {completedBuilding} from './documents/completedBuilding'
+import {referenceCity} from './documents/referenceCity'
 import {callToAction} from './objects/callToAction'
+import {contactPerson} from './objects/contactPerson'
 import {seo} from './objects/seo'
 import {aktualnostSchema} from './documents/aktualnosti'
 
@@ -20,7 +21,7 @@ export const schemaTypes = [
   aboutPage,
   project,
   aktualnostSchema,
-  completedBuilding,
+  referenceCity,
   standardSchema,
   hero,
   stats,
@@ -32,5 +33,6 @@ export const schemaTypes = [
   newsSection,
   standardKvaliteta,
   callToAction,
+  contactPerson,
   seo,
 ]

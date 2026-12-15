@@ -11,7 +11,7 @@ import {
 import SaleProjectCard from "../../components/sale-project-card";
 import ApartmentCharacteristics from "../../components/apartment-characteristics";
 import FaqSection from "../../components/faq-section";
-import { messagingNumber, phoneHref } from "../../components/contact-utils";
+import { phoneHref } from "../../components/contact-utils";
 import { getHomePage } from "../../../sanity/lib/home";
 import {
   getProjectBySlug,
@@ -276,24 +276,15 @@ async function ProjectDetailContent({ params }: PageProps) {
               />{" "}
               <span aria-hidden="true">↗</span>
             </Link>
-            {contact?.phone ? (
+            {contact?.people?.slice(0, 2).map((person) => (
               <a
                 className="project-detail__ghost"
-                href={phoneHref(contact.phone)}
+                href={phoneHref(person.phone)}
+                key={person._key}
               >
-                {contact.phone}
+                {person.name} · {person.phone}
               </a>
-            ) : null}
-            {contact?.whatsapp ? (
-              <a
-                className="project-detail__ghost"
-                href={`https://wa.me/${messagingNumber(contact.whatsapp)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp <span aria-hidden="true">↗</span>
-              </a>
-            ) : null}
+            ))}
           </div>
         </section>
       </div>
