@@ -62,7 +62,7 @@ export type AboutPageContent = {
 
 // Used for every field the CMS document leaves empty.
 export const defaultAboutContent: AboutPageContent = {
-  // Studio › Uvod › „Mala oznaka iznad naslova”
+  // Studio › Uvod › „Mala oznaka iznad naslova.”
   eyebrow: "O nama",
   // Studio › Uvod › „Glavni naslov”
   heading: "Više od četvrt stoljeća gradimo",
