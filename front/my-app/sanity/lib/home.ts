@@ -5,13 +5,14 @@ import type { ProjectsContent } from "../../app/components/projects-section";
 import type { ReferencesContent } from "../../app/components/references-section";
 import type { FaqContent } from "../../app/components/faq-section";
 import type { AboutContent } from "../../app/components/about-section";
-import type { ContactContent } from "../../app/components/contact-section";
+import type { ContactContent, ContactPerson } from "../../app/components/contact-section";
 import type { NewsSectionContent } from "../../app/components/latest-news-section";
 import type { StandardKvalitetaContent } from "../../app/components/standard-kvaliteta-section";
 import type { AktualnostSummary } from "./aktualnosti";
 import { client } from "./client";
 import { mapFaq } from "./faq";
 import { HOME_PAGE_QUERY } from "./queries";
+import { mapReferenceCity, type CityQuery } from "./references";
 
 export type HomePageData = {
   seo: { title?: string; description?: string; image?: string };
@@ -218,6 +219,17 @@ function mapContact(
         description: string | null;
         descriptionEn: string | null;
         email: string | null;
+        people:
+          | ({
+              _key: string;
+              name: string | null;
+              role: string | null;
+              roleEn: string | null;
+              phone: string | null;
+              whatsapp: boolean | null;
+              viber: boolean | null;
+            } | null)[]
+          | null;
         phone: string | null;
         whatsapp: string | null;
         viber: string | null;
@@ -234,14 +246,39 @@ function mapContact(
 ): ContactContent | undefined {
   if (!block?.title || !block.description) return undefined;
 
+  const people: ContactPerson[] = (block.people ?? []).flatMap((person) =>
+    person?.name && person.phone
+      ? [
+          {
+            _key: person._key,
+            name: person.name,
+            role: person.role ?? undefined,
+            roleEn: person.roleEn ?? undefined,
+            phone: person.phone.trim(),
+            whatsapp: person.whatsapp ?? false,
+            viber: person.viber ?? false,
+          },
+        ]
+      : [],
+  );
+  // Stari jedinstveni broj prikazuje se dok se u Studiju ne unesu kontakt osobe.
+  const legacyPhone = block.phone || block.whatsapp || block.viber;
+  if (!people.length && legacyPhone) {
+    people.push({
+      _key: "legacy",
+      name: "Petrušić gradnja",
+      phone: legacyPhone.trim(),
+      whatsapp: Boolean(block.whatsapp),
+      viber: Boolean(block.viber),
+    });
+  }
+
   return {
     eyebrow: block.eyebrow ?? undefined,
     title: block.title,
     description: block.description,
     email: block.email ?? undefined,
-    phone: block.phone ?? undefined,
-    whatsapp: block.whatsapp ?? undefined,
-    viber: block.viber ?? undefined,
+    people,
     address: block.address ?? undefined,
     officeHours: block.officeHours ?? undefined,
     mapUrl: block.mapUrl ?? undefined,
@@ -443,7 +480,7 @@ function mapStats(
 }
 
 const DEFAULT_ARCHIVE_LINK = {
-  label: "Pogledaj sve izgrađene objekte",
+  label: "Pogledaj sve reference",
   href: "/izgradeni-objekti",
 };
 
@@ -451,73 +488,36 @@ function mapReferences(
   block:
     | {
         eyebrow: string | null;
+        eyebrowEn: string | null;
         title: string | null;
+        titleEn: string | null;
+        description: string | null;
+        descriptionEn: string | null;
         viewAllLink: { label: string | null; href: string | null } | null;
-        projects:
-          | ({
-              _id: string;
-              title: string | null;
-              titleEn: string | null;
-              slug: string | null;
-              location: string | null;
-              locationEn: string | null;
-              completionYear: number | null;
-              apartmentCount: number | null;
-              shortDescription: string | null;
-              shortDescriptionEn: string | null;
-              image: {
-                src: string | null;
-                alt: string | null;
-                altEn: string | null;
-                hotspot: { x: number | null; y: number | null } | null;
-              } | null;
-            } | null)[]
-          | null;
+        cities: (CityQuery | null)[] | null;
       }
     | null
     | undefined,
 ): ReferencesContent | undefined {
   if (!block?.title) return undefined;
 
-  const projects = (block.projects ?? []).flatMap((p) =>
-    p && p.title && p.slug && p.image?.src
-      ? [
-          {
-            _id: p._id,
-            title: p.title,
-            slug: p.slug,
-            location: p.location ?? undefined,
-            english: {
-              title: p.titleEn ?? undefined,
-              location: p.locationEn ?? undefined,
-              description: p.shortDescriptionEn ?? undefined,
-            },
-            completionYear: p.completionYear ?? undefined,
-            apartmentCount: p.apartmentCount ?? undefined,
-            description: p.shortDescription ?? undefined,
-            image: {
-              src: p.image.src,
-              alt: p.image.alt ?? undefined,
-              altEn: p.image.altEn ?? undefined,
-              hotspot:
-                p.image.hotspot?.x != null && p.image.hotspot.y != null
-                  ? { x: p.image.hotspot.x, y: p.image.hotspot.y }
-                  : undefined,
-            },
-          },
-        ]
-      : [],
-  );
-  if (!projects.length) return undefined;
-
+  const cities = (block.cities ?? []).flatMap((item) => {
+    const mapped = mapReferenceCity(item);
+    return mapped ? [mapped] : [];
+  });
   const link = block.viewAllLink;
+
   return {
     eyebrow: block.eyebrow ?? undefined,
+    eyebrowEn: block.eyebrowEn ?? undefined,
     title: block.title,
+    titleEn: block.titleEn ?? undefined,
+    description: block.description ?? undefined,
+    descriptionEn: block.descriptionEn ?? undefined,
     viewAllLink:
       link?.label && link.href
         ? { label: link.label, href: link.href }
         : DEFAULT_ARCHIVE_LINK,
-    projects: projects.slice(0, 3),
+    cities,
   };
 }

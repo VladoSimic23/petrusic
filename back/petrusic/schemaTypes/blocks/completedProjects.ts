@@ -3,7 +3,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const completedProjects = defineType({
   name: 'completedProjects',
-  title: 'Izgrađeni objekti (reference)',
+  title: 'Reference (gradovi)',
   type: 'object',
   icon: CheckmarkCircleIcon,
   fields: [
@@ -13,38 +13,48 @@ export const completedProjects = defineType({
       type: 'string',
       initialValue: 'Naše reference',
     }),
+    defineField({name: 'eyebrowEn', title: 'Nadnaslov (English)', type: 'string'}),
     defineField({
       name: 'title',
       title: 'Naslov',
       type: 'string',
-      initialValue: 'Izgrađeni objekti',
+      initialValue: 'Naša ostvarenja',
       validation: (rule) => rule.required(),
     }),
+    defineField({name: 'titleEn', title: 'Naslov (English)', type: 'string'}),
     defineField({
-      name: 'projects',
-      title: 'Projekti',
-      description: 'Odaberite do 3 samostalna dokumenta izgrađenih objekata.',
+      name: 'description',
+      title: 'Kratki uvod',
+      type: 'text',
+      rows: 3,
+    }),
+    defineField({name: 'descriptionEn', title: 'Kratki uvod (English)', type: 'text', rows: 3}),
+    defineField({
+      name: 'cities',
+      title: 'Gradovi',
+      description:
+        'Odaberite do 4 grada koji se prikazuju na naslovnoj. Ako ostane prazno, prikazuju se svi gradovi.',
       type: 'array',
       of: [
         defineArrayMember({
           type: 'reference',
-          to: [{type: 'completedBuilding'}],
+          to: [{type: 'referenceCity'}],
         }),
       ],
-      validation: (rule) => rule.required().min(1).max(3).unique(),
+      validation: (rule) => rule.max(4).unique(),
     }),
     defineField({
       name: 'viewAllLink',
-      title: 'Poveznica na sve izgrađene objekte',
+      title: 'Poveznica na sve reference',
       type: 'callToAction',
-      initialValue: {label: 'Pogledaj sve izgrađene objekte', href: '/izgradeni-objekti'},
+      initialValue: {label: 'Pogledaj sve reference', href: '/izgradeni-objekti'},
     }),
   ],
   preview: {
-    select: {title: 'title', projects: 'projects'},
-    prepare: ({title, projects}) => ({
-      title: title || 'Izgrađeni objekti (reference)',
-      subtitle: Array.isArray(projects) ? `${projects.length} projekta` : undefined,
+    select: {title: 'title', cities: 'cities'},
+    prepare: ({title, cities}) => ({
+      title: title || 'Reference (gradovi)',
+      subtitle: Array.isArray(cities) && cities.length ? `${cities.length} grada` : 'Svi gradovi',
     }),
   },
 })
