@@ -1,14 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import type { ReferenceCity } from "../../sanity/lib/references";
 import { useLanguage } from "./language-provider";
-import ReferenceGallery from "./reference-gallery";
 import { cityLabel, photoLabel } from "./reference-utils";
-
-const PREVIEW_COUNT = 9;
 
 const PRINCIPLES = [
   {
@@ -50,22 +45,13 @@ export default function ReferencesArchive({
 }) {
   const { language } = useLanguage();
   const isEnglish = language === "en";
-  const [filter, setFilter] = useState<string>("all");
   const totalPhotos = cities.reduce(
     (sum, city) => sum + city.gallery.length,
     0,
   );
-  const visible =
-    filter === "all" ? cities : cities.filter((city) => city.slug === filter);
   const names = cities.map((city) =>
     isEnglish ? city.cityEn || city.city : city.city,
   );
-  const heroPhotos = [
-    ...cities.map((city) => city.cover),
-    ...cities.flatMap((city) =>
-      city.gallery.filter((photo) => photo.src !== city.cover.src),
-    ),
-  ].slice(0, 3);
 
   return (
     <main className="ref-page">
@@ -104,23 +90,6 @@ export default function ReferencesArchive({
           </dl>
         </div>
 
-        <div className="ref-hero__collage" aria-hidden="true">
-          {heroPhotos.map((photo, index) => (
-            <span
-              className="ref-hero__tile"
-              data-tile={index}
-              key={`${index}-${photo._key}`}
-            >
-              <Image
-                src={photo.src}
-                alt=""
-                fill
-                priority={index === 0}
-                sizes="(max-width: 900px) 60vw, 34vw"
-              />
-            </span>
-          ))}
-        </div>
       </header>
 
       <ul
@@ -146,38 +115,23 @@ export default function ReferencesArchive({
           className="ref-filter"
           aria-label={isEnglish ? "Filter by town" : "Odaberite grad"}
         >
-          <button
-            type="button"
-            aria-pressed={filter === "all"}
-            onClick={() => setFilter("all")}
-          >
-            {isEnglish ? "All towns" : "Svi gradovi"}
-            <span>{totalPhotos}</span>
-          </button>
           {cities.map((city) => (
-            <button
-              type="button"
+            <Link
               key={city._id}
-              aria-pressed={filter === city.slug}
-              onClick={() => setFilter(city.slug)}
+              href={`/izgradeni-objekti/${city.slug}`}
             >
               {isEnglish ? city.cityEn || city.city : city.city}
               <span>{city.gallery.length}</span>
-            </button>
+            </Link>
           ))}
         </nav>
       ) : null}
 
-      {visible.map((city) => {
+      {cities.map((city) => {
         const index = cities.indexOf(city);
         const name = isEnglish ? city.cityEn || city.city : city.city;
         const region = isEnglish ? city.regionEn || city.region : city.region;
         const intro = isEnglish ? city.introEn || city.intro : city.intro;
-        const preview =
-          filter === "all"
-            ? city.gallery.slice(0, PREVIEW_COUNT)
-            : city.gallery;
-        const remaining = city.gallery.length - preview.length;
 
         return (
           <section
@@ -212,26 +166,6 @@ export default function ReferencesArchive({
                 </Link>
               </div>
             </header>
-
-            <ReferenceGallery
-              photos={preview}
-              city={city.city}
-              cityEn={city.cityEn}
-            />
-
-            {remaining > 0 ? (
-              <div className="ref-chapter__more">
-                <Link
-                  className="references-section__cta"
-                  href={`/izgradeni-objekti/${city.slug}`}
-                >
-                  {isEnglish
-                    ? `View the full ${name} gallery (${city.gallery.length})`
-                    : `Pogledaj cijelu galeriju – ${name} (${city.gallery.length})`}{" "}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            ) : null}
           </section>
         );
       })}

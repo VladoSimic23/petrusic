@@ -101,8 +101,6 @@ export default function ApartmentCharacteristics({
         bedroom: "bedroom",
         bedroomsPlural: "bedrooms",
         cardType: "Type",
-        availabilityAvailable: "Available",
-        availabilityUnavailable: "Unavailable",
       }
     : {
         eyebrow: "Ponuda stanova",
@@ -121,8 +119,6 @@ export default function ApartmentCharacteristics({
         bedroom: "spavaća soba",
         bedroomsPlural: "spavaćih soba",
         cardType: "Tip",
-        availabilityAvailable: "Dostupno",
-        availabilityUnavailable: "Nedostupno",
       };
 
   const apartmentType = (apartment: ApartmentCharacteristic) =>
@@ -159,7 +155,7 @@ export default function ApartmentCharacteristics({
                 type="button"
                 onClick={() => setActiveIndex(index)}
                 aria-haspopup="dialog"
-                aria-label={`${apartment.availability === "available" ? labels.availabilityAvailable : labels.availabilityUnavailable}. ${isEnglish ? "Type" : "Tip"} ${index + 1}${apartmentType(apartment) ? `: ${apartmentType(apartment)}` : ""}${apartment.totalArea != null ? `, ${labels.area}: ${apartment.totalArea} m²` : ""}${apartment.bedrooms != null ? `, ${labels.bedrooms}: ${apartment.bedrooms}` : ""}`}
+                aria-label={`${isEnglish ? "Type" : "Tip"} ${index + 1}${apartmentType(apartment) ? `: ${apartmentType(apartment)}` : ""}${apartment.totalArea != null ? `, ${labels.area}: ${apartment.totalArea} m²` : ""}${apartment.bedrooms != null ? `, ${labels.bedrooms}: ${apartment.bedrooms}` : ""}`}
               >
                 <span className="apartment-option__topline">
                   <span className="apartment-option__type-label">
@@ -171,13 +167,6 @@ export default function ApartmentCharacteristics({
                 </span>
                 <span className="apartment-option__center-number" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
-                </span>
-                <span
-                  className={`apartment-option__availability${apartment.availability === "unavailable" ? " apartment-option__availability--unavailable" : ""}`}
-                >
-                  {apartment.availability === "available"
-                    ? labels.availabilityAvailable
-                    : labels.availabilityUnavailable}
                 </span>
                 {apartment.totalArea != null || apartment.bedrooms != null ? (
                   <span className="apartment-option__details">
