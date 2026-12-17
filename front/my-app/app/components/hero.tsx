@@ -33,7 +33,6 @@ export type HeroContent = {
     label?: string;
   };
   footerNote?: string;
-  scrollLink?: CallToAction;
   english?: Partial<Omit<HeroContent, "backgroundImage" | "english">>;
 };
 
@@ -87,7 +86,6 @@ export default function Hero({
     translated?.footerNote ||
     footerNote ||
     "Gradimo promišljeno. Živimo kvalitetnije.";
-
   useEffect(() => {
     scanProgress.set(0);
 

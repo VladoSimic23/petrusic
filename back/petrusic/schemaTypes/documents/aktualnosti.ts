@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 export const aktualnostSchema = defineType({
   name: 'aktualnost',
@@ -75,6 +75,43 @@ export const aktualnostSchema = defineType({
         }),
       ],
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'gallery',
+      title: 'Galerija fotografija',
+      description:
+        'Dodajte više fotografija odjednom. Povucite ih za promjenu redoslijeda; prikazat će se u galeriji uz članak.',
+      type: 'array',
+      options: {layout: 'grid'},
+      of: [
+        defineArrayMember({
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alternativni tekst',
+              description: 'Kratak opis fotografije za čitače ekrana.',
+              type: 'string',
+            }),
+            defineField({
+              name: 'altEn',
+              title: 'Alternativni tekst (English)',
+              type: 'string',
+            }),
+            defineField({
+              name: 'caption',
+              title: 'Opis fotografije',
+              type: 'string',
+            }),
+            defineField({
+              name: 'captionEn',
+              title: 'Opis fotografije (English)',
+              type: 'string',
+            }),
+          ],
+        }),
+      ],
     }),
     defineField({
       name: 'excerpt',
@@ -160,13 +197,19 @@ export const aktualnostSchema = defineType({
       category: 'category',
       media: 'mainImage',
       date: 'publishedAt',
+      gallery: 'gallery',
     },
-    prepare({title, category, media, date}) {
+    prepare({title, category, media, date, gallery}) {
+      const photoCount = Array.isArray(gallery) ? gallery.length : 0
       return {
         title: title ?? 'Bez naslova',
-        subtitle: `${category ? category.replace('-', ' ') : 'Nema kategorije'} — ${
-          date ? new Date(date).toLocaleDateString('hr-HR') : ''
-        }`,
+        subtitle: [
+          category ? category.replace('-', ' ') : 'Nema kategorije',
+          date ? new Date(date).toLocaleDateString('hr-HR') : '',
+          photoCount ? `${photoCount} fotografija u galeriji` : '',
+        ]
+          .filter(Boolean)
+          .join(' — '),
         media,
       }
     },

@@ -38,7 +38,6 @@ export async function getHomePage(): Promise<HomePageData | null> {
   const { hero } = data;
   const image = hero?.backgroundImage;
   const cta = hero?.primaryCta;
-  const scroll = hero?.scrollLink;
   const hotspot = image?.hotspot;
 
   return {
@@ -71,10 +70,6 @@ export async function getHomePage(): Promise<HomePageData | null> {
               label: hero.stat?.label ?? undefined,
             },
             footerNote: hero.footerNote ?? undefined,
-            scrollLink:
-              scroll?.label && scroll.href
-                ? { label: scroll.label, href: scroll.href }
-                : undefined,
             english: hero.english
               ? {
                   eyebrow: hero.english.eyebrow ?? undefined,
@@ -92,10 +87,6 @@ export async function getHomePage(): Promise<HomePageData | null> {
                       }
                     : undefined,
                   footerNote: hero.english.footerNote ?? undefined,
-                  scrollLink:
-                    hero.english.scrollLink?.label && hero.english.scrollLink.href
-                      ? { label: hero.english.scrollLink.label, href: hero.english.scrollLink.href }
-                      : undefined,
                 }
               : undefined,
           }

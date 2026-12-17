@@ -17,6 +17,12 @@ export type AktualnostBodyImage = AktualnostImage & {
   captionEn?: string;
 };
 
+export type AktualnostGalleryImage = AktualnostImage & {
+  _key: string;
+  caption?: string;
+  captionEn?: string;
+};
+
 export type AktualnostSummary = {
   _id: string;
   title: string;
@@ -33,6 +39,7 @@ export type AktualnostSummary = {
 };
 
 export type Aktualnost = AktualnostSummary & {
+  gallery: AktualnostGalleryImage[];
   body: (PortableTextBlock | AktualnostBodyImage)[];
   bodyEn: (PortableTextBlock | AktualnostBodyImage)[];
 };
@@ -62,6 +69,16 @@ type QuerySummary = {
 type QueryBodyImage = {
   _key: string | null;
   _type: "image";
+  src: string | null;
+  alt?: string | null;
+  altEn?: string | null;
+  caption?: string | null;
+  captionEn?: string | null;
+  hotspot?: { x: number | null; y: number | null } | null;
+};
+
+type QueryGalleryImage = {
+  _key: string | null;
   src: string | null;
   alt?: string | null;
   altEn?: string | null;
@@ -123,6 +140,15 @@ const AKTUALNOST_BY_SLUG_QUERY = defineQuery(`*[
     "src": asset->url,
     alt,
     altEn,
+    "hotspot": hotspot{x, y}
+  },
+  gallery[]{
+    _key,
+    "src": asset->url,
+    alt,
+    altEn,
+    caption,
+    captionEn,
     "hotspot": hotspot{x, y}
   },
   body[]{
@@ -209,6 +235,7 @@ export async function getAktualnostBySlug(
         bodyEn:
           | (PortableTextBlock | QueryBodyImage)[]
           | null;
+        gallery: QueryGalleryImage[] | null;
       })
     | null
   >(AKTUALNOST_BY_SLUG_QUERY, { slug });
@@ -240,6 +267,18 @@ export async function getAktualnostBySlug(
 
   return {
     ...summary,
+    gallery: (item.gallery ?? []).flatMap((image) => {
+      const mapped = mapImage(image);
+      if (!mapped || !image._key) return [];
+      return [
+        {
+          ...mapped,
+          _key: image._key,
+          caption: image.caption ?? undefined,
+          captionEn: image.captionEn ?? undefined,
+        },
+      ];
+    }),
     body: mapBody(item.body),
     bodyEn: mapBody(item.bodyEn),
   };

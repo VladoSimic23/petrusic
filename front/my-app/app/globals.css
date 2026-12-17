@@ -5613,7 +5613,8 @@ button {
 }
 
 .project-body h2,
-.project-body h3 {
+.project-body h3,
+.project-body h4 {
   margin: 42px 0 16px;
   color: var(--foreground);
   font-family: Georgia, "Times New Roman", serif;
@@ -5628,6 +5629,25 @@ button {
 
 .project-body h3 {
   font-size: 26px;
+}
+
+.project-body h4 {
+  font-size: 21px;
+}
+
+.project-body ul,
+.project-body ol {
+  margin: 0 0 1.5em;
+  padding-left: 1.4em;
+}
+
+.project-body li {
+  margin-bottom: 0.65em;
+  padding-left: 0.25em;
+}
+
+.project-body li::marker {
+  color: var(--gold);
 }
 
 .project-body a {
@@ -6018,32 +6038,32 @@ button {
 }
 
 .news-article__header {
-  max-width: 900px;
-  margin: 38px auto 48px;
-  text-align: center;
+  max-width: 960px;
+  margin: 38px auto 44px;
+  text-align: left;
 }
 
 .news-article__header .news-card__meta {
-  justify-content: center;
-  margin-bottom: 20px;
+  justify-content: flex-start;
+  margin-bottom: 22px;
 }
 
 .news-article__header h1 {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
   color: var(--foreground);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(40px, 6.5vw, 78px);
+  font-size: clamp(38px, 5.2vw, 66px);
   font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.08;
+  letter-spacing: -0.05em;
+  line-height: 1.04;
 }
 
 .news-article__excerpt {
-  max-width: 760px;
-  margin: 0 auto;
+  max-width: 740px;
+  margin: 0;
   color: var(--muted);
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.6;
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.7;
 }
 
 .news-article__cover {
@@ -6052,24 +6072,22 @@ button {
   overflow: hidden;
   border: 1px solid rgb(223 197 161 / 24%);
   background: rgb(255 255 255 / 4%);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 20%);
+  aspect-ratio: 16 / 9;
 }
 
 .news-article__cover img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 680px;
+  height: 100%;
   object-fit: cover;
 }
 
-/* .news-article__body {
+.news-article__body.project-body {
   max-width: 760px;
   margin: 0 auto;
-} */
-
-.news-article__body.project-body {
-  font-size: 19px;
-  line-height: 1.9;
+  font-size: 18px;
+  line-height: 1.85;
 }
 
 @media (max-width: 900px) {
@@ -6123,7 +6141,17 @@ button {
   }
 
   .news-article__header {
-    margin: 32px auto;
+    margin: 30px 0 34px;
+  }
+
+  .news-article__header .news-card__meta {
+    margin-bottom: 16px;
+    font-size: 10px;
+  }
+
+  .news-article__header h1 {
+    font-size: clamp(36px, 9vw, 48px);
+    line-height: 1.08;
   }
 
   .news-article__cover {

@@ -7,6 +7,7 @@ import type {
   Aktualnost,
   AktualnostSummary,
 } from "../../sanity/lib/aktualnosti";
+import ProjectGallery from "./project-gallery";
 import { portableComponents } from "./project-body";
 import { useLanguage } from "./language-provider";
 
@@ -23,6 +24,14 @@ function formatDate(value: string, language: "hr" | "en") {
     month: "long",
     year: "numeric",
   }).format(new Date(value));
+}
+
+function formatReadingTime(value: string | undefined, language: "hr" | "en") {
+  if (!value) return undefined;
+  if (/^\d+$/.test(value.trim())) {
+    return language === "en" ? `${value} min read` : `${value} min čitanja`;
+  }
+  return value;
 }
 
 function categoryLabel(category: string | undefined, language: "hr" | "en") {
@@ -134,6 +143,19 @@ export function AktualnostArticleView({ item }: { item: Aktualnost }) {
     ? item.categoryEn || categoryLabel(item.category, language)
     : categoryLabel(item.category, language);
   const body = isEnglish && item.bodyEn.length ? item.bodyEn : item.body;
+  const readingTime = formatReadingTime(
+    isEnglish ? item.readingTimeEn : item.readingTime,
+    language,
+  );
+  const galleryImages = item.gallery.map((image) => ({
+    _key: image._key,
+    src: image.src,
+    alt: image.alt,
+    englishAlt: image.altEn,
+    caption: image.caption,
+    englishCaption: image.captionEn,
+    hotspot: image.hotspot,
+  }));
 
   return (
     <main className="news-article">
@@ -149,11 +171,7 @@ export function AktualnostArticleView({ item }: { item: Aktualnost }) {
             <time dateTime={item.publishedAt}>
               {formatDate(item.publishedAt, language)}
             </time>
-            {isEnglish && item.readingTimeEn
-              ? ` · ${item.readingTimeEn}`
-              : !isEnglish && item.readingTime
-                ? ` · ${item.readingTime}`
-                : ""}
+            {readingTime ? ` · ${readingTime}` : ""}
           </p>
           <h1>{title}</h1>
           {(isEnglish ? item.excerptEn || item.excerpt : item.excerpt) ? (
@@ -188,6 +206,14 @@ export function AktualnostArticleView({ item }: { item: Aktualnost }) {
         <div className="project-body news-article__body">
           <PortableText value={body} components={portableComponents} />
         </div>
+        {galleryImages.length > 0 ? (
+          <ProjectGallery
+            images={galleryImages}
+            title={item.title}
+            englishTitle={item.titleEn}
+            showDesktopLightboxArrows
+          />
+        ) : null}
       </article>
     </main>
   );

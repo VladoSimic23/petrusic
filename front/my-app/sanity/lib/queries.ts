@@ -20,13 +20,11 @@ export const HOME_PAGE_QUERY = defineQuery(`*[_id == "homePage"][0]{
     },
     stat{value, label},
     footerNote,
-    scrollLink{label, href},
     "english": english{
       eyebrow, title, highlightedTitle, description,
       primaryCta{label, href},
       stat{value, label},
-      footerNote,
-      scrollLink{label, href}
+      footerNote
     }
   },
   "stats": sections[_type == "stats"][0]{
