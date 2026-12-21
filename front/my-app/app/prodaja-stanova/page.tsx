@@ -19,7 +19,7 @@ export default async function ProjectsForSalePage() {
     <main className="sale-page">
       <PageMotion />
       <SalePageIntro />
-
+      {/* <p>sad</p> */}
       {projects.length ? (
         <ul className="sale-project-grid">
           {projects.map((project, index) => (
