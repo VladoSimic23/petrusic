@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { ReferenceCity } from "../../sanity/lib/references";
 import { useLanguage } from "./language-provider";
@@ -52,6 +53,17 @@ export default function ReferencesArchive({
   const names = cities.map((city) =>
     isEnglish ? city.cityEn || city.city : city.city,
   );
+  const featuredCity = cities[0];
+  const featuredName = featuredCity
+    ? isEnglish
+      ? featuredCity.cityEn || featuredCity.city
+      : featuredCity.city
+    : "";
+  const featuredRegion = featuredCity
+    ? isEnglish
+      ? featuredCity.regionEn || featuredCity.region
+      : featuredCity.region
+    : undefined;
 
   return (
     <main className="ref-page">
@@ -89,7 +101,48 @@ export default function ReferencesArchive({
             </div>
           </dl>
         </div>
-
+        {featuredCity ? (
+          <Link
+            className="ref-hero__visual"
+            href={`/izgradeni-objekti/${featuredCity.slug}`}
+            aria-label={
+              isEnglish
+                ? `View references from ${featuredName}`
+                : `Pogledajte reference: ${featuredName}`
+            }
+          >
+            <Image
+              className="ref-hero__image"
+              src={featuredCity.cover.src}
+              alt={
+                (isEnglish
+                  ? featuredCity.cover.altEn
+                  : featuredCity.cover.alt) || featuredName
+              }
+              fill
+              priority
+              sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1000px) calc(100vw - 48px), 40vw"
+              placeholder={featuredCity.cover.lqip ? "blur" : "empty"}
+              blurDataURL={featuredCity.cover.lqip}
+              style={
+                featuredCity.cover.hotspot
+                  ? {
+                      objectPosition: `${featuredCity.cover.hotspot.x * 100}% ${featuredCity.cover.hotspot.y * 100}%`,
+                    }
+                  : undefined
+              }
+            />
+            <span className="ref-hero__visual-shade" aria-hidden="true" />
+            <span className="ref-hero__visual-caption">
+              <span>{featuredRegion || (isEnglish ? "Our work" : "Naše reference")}</span>
+              <strong>{featuredName}</strong>
+              <span>{photoLabel(featuredCity.gallery.length, isEnglish)}</span>
+            </span>
+            <span className="ref-hero__visual-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </Link>
+        ) : null}
       </header>
 
       <ul
@@ -132,6 +185,11 @@ export default function ReferencesArchive({
         const name = isEnglish ? city.cityEn || city.city : city.city;
         const region = isEnglish ? city.regionEn || city.region : city.region;
         const intro = isEnglish ? city.introEn || city.intro : city.intro;
+        const previewPhotos =
+          city.gallery.filter((photo) => photo.src !== city.cover.src).slice(0, 3);
+        const galleryPreview = previewPhotos.length
+          ? previewPhotos
+          : [city.cover];
 
         return (
           <section
@@ -166,6 +224,39 @@ export default function ReferencesArchive({
                 </Link>
               </div>
             </header>
+            <Link
+              className="ref-chapter__preview"
+              href={`/izgradeni-objekti/${city.slug}`}
+              aria-label={
+                isEnglish
+                  ? `View the ${city.gallery.length}-photo gallery for ${name}`
+                  : `Pogledajte galeriju fotografija: ${name}`
+              }
+            >
+              {galleryPreview.map((photo) => (
+                <span className="ref-chapter__preview-image" key={photo._key}>
+                  <Image
+                    src={photo.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 760px) calc((100vw - 48px) / 2), 34vw"
+                    placeholder={photo.lqip ? "blur" : "empty"}
+                    blurDataURL={photo.lqip}
+                    style={
+                      photo.hotspot
+                        ? {
+                            objectPosition: `${photo.hotspot.x * 100}% ${photo.hotspot.y * 100}%`,
+                          }
+                        : undefined
+                    }
+                  />
+                </span>
+              ))}
+              <span className="ref-chapter__preview-label">
+                {isEnglish ? "Open gallery" : "Otvori galeriju"}{" "}
+                <span aria-hidden="true">↗</span>
+              </span>
+            </Link>
           </section>
         );
       })}

@@ -164,10 +164,15 @@ export default function Hero({
             willChange: reducedMotion ? "auto" : "transform, opacity",
           }}
         >
-          <Link href={cta.href} className="button button--primary">
-            {cta.label}
-            <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="hero__actions">
+            <Link href={cta.href} className="button button--primary">
+              {cta.label}
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <Link href="/#kontakt" className="hero__secondary">
+              {language === "en" ? "Get in touch" : "Kontaktirajte nas"}
+            </Link>
+          </div>
         </motion.div>
       </div>
       <motion.div

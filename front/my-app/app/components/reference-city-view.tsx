@@ -101,11 +101,17 @@ export default function ReferenceCityView({
                       fill
                       sizes="(max-width: 700px) 100vw, 50vw"
                     />
+                    <span className="ref-others__badge">
+                      {photoLabel(other.gallery.length, isEnglish)}
+                    </span>
+                    <span className="ref-others__arrow" aria-hidden="true">
+                      ↗
+                    </span>
                     <span className="ref-others__body">
                       {otherRegion ? <small>{otherRegion}</small> : null}
                       <strong>{otherName}</strong>
                       <em>
-                        {photoLabel(other.gallery.length, isEnglish)}{" "}
+                        {isEnglish ? "Explore the town" : "Istražite grad"}
                         <span aria-hidden="true">→</span>
                       </em>
                     </span>
