@@ -442,21 +442,24 @@ button {
 }
 
 .site-header .brand {
-  gap: 14px;
+  gap: 16px;
 }
 
 .brand__logo-mark {
   display: block;
-  width: 54px;
-  height: 54px;
+  width: 60px;
+  height: 60px;
   flex: none;
+  filter: drop-shadow(0 6px 16px rgb(196 164 123 / 28%));
 }
 
 .brand__logo-text {
   display: block;
   width: auto;
-  height: 40px;
+  height: 44px;
   flex: none;
+  padding-left: 16px;
+  border-left: 1px solid rgb(223 197 161 / 38%);
 }
 
 @media (max-width: 640px) {
@@ -471,17 +474,23 @@ button {
 
   .brand__logo-text {
     height: 32px;
+    padding-left: 8px;
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 340px) {
+  .site-header .brand {
+    gap: 8px;
+  }
+
   .brand__logo-mark {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
   }
 
   .brand__logo-text {
-    height: 26px;
+    height: 24px;
+    padding-left: 6px;
   }
 }
 

@@ -40,50 +40,76 @@ npm run typecheck:web
 npm run typecheck:studio
 ```
 
-## GitHub
+## Produkcija — postojeći Vercel projekt
 
-Iz korijena `stranica` direktorija:
+Koristi postojeći projekt na `petrusic.vercel.app`, povezan s GitHub repozitorijem.
+U postavkama provjeri da je **Root Directory** `front/my-app` i da je framework
+**Next.js**. Promjene se objavljuju nakon pusha na produkcijsku granu ili
+ručnim redeploymentom.
 
-```sh
-git status
-git add .
-git commit -m "Prepare Petrušić Gradnja monorepo"
-git branch -M main
-git remote add origin https://github.com/USERNAME/REPOSITORY.git
-git push -u origin main
-```
+U **Settings → Environment Variables** za **Production** provjeri ili dodaj:
 
-Prije dodavanja provjeri `git status` i potvrdi da `.env.local`, `.env` i drugi lokalni tajni podaci nisu među datotekama za commit.
+| Varijabla | Vrijednost |
+| --- | --- |
+| `NEXT_PUBLIC_SANITY_PROJECT_ID` | `rltga4eg` |
+| `NEXT_PUBLIC_SANITY_DATASET` | `production` |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.petrusicgradnja.com` |
+| `SANITY_REVALIDATE_SECRET` | Duga nasumična tajna, jednaka tajni na Sanity webhooku |
 
-## Vercel — frontend
+`NEXT_PUBLIC_SITE_URL` postavi nakon povezivanja domene: koristi se za kanonske
+adrese, sitemap i robots.txt. Nakon izmjene varijabli napravi novi production
+deployment. Lokalno `NEXT_PUBLIC_SITE_URL` može ostati prazan.
 
-1. Na Vercelu odaberi **Add New → Project** i uvezi GitHub repozitorij.
-2. Postavi **Root Directory** na `front/my-app`.
-3. Ostavi framework na **Next.js**, a instalaciju i build na automatskim postavkama (`npm install` / `npm run build`).
-4. U **Environment Variables** dodaj:
-   - `NEXT_PUBLIC_SANITY_PROJECT_ID` — ID Sanity projekta
-   - `NEXT_PUBLIC_SANITY_DATASET` — najčešće `production`
-   - `SANITY_REVALIDATE_SECRET` — nasumična tajna vrijednost; koristi se za osigurani webhook revalidation endpoint
-5. Pokreni deployment.
+Frontend čita objavljeni Sanity sadržaj bez tokena. Nemoj dodavati Sanity write
+token u frontend. Prave tajne upiši samo u Vercel i Sanity, nikada u Git.
 
-Frontend čita objavljeni Sanity sadržaj bez tokena. Nemoj dodavati Sanity write token u frontend ili Vercel varijable za ovu konfiguraciju.
+### Domena na Namecheapu
+
+1. U postojećem Vercel projektu otvori **Settings → Domains** i dodaj
+   `petrusicgradnja.com` i `www.petrusicgradnja.com`. Postavi preusmjeravanje
+   s adrese bez `www` na `https://www.petrusicgradnja.com`.
+2. Ako domena koristi Namecheap DNS, u Namecheapu otvori **Domain List →
+   Manage → Advanced DNS**. Dodaj A zapis za host `@` i CNAME zapis za host `www`
+   s vrijednostima koje Vercel prikaže za taj projekt. Ako su nameserveri kod
+   drugog pružatelja, zapise postavi tamo.
+3. Uskladi eventualne postojeće zapise koji se sukobljavaju, ali sačuvaj MX i
+   druge zapise za e-mail. Pričekaj Vercelovu potvrdu DNS-a i HTTPS certifikata.
+4. Postavi produkcijski `NEXT_PUBLIC_SITE_URL` kako je navedeno iznad i napravi
+   redeployment. Provjeri obje domene, preusmjeravanje, `/robots.txt` i
+   `/sitemap.xml`.
 
 ### Sanity webhook za osvježavanje sadržaja
 
-Nakon što dobiješ Vercel domenu, u Sanity Manageu dodaj webhook prema:
+U [Sanity Manageu](https://www.sanity.io/manage) za projekt `rltga4eg` provjeri
+postojeći webhook ili ga dodaj nakon povezivanja domene:
 
-```text
-https://TVOJA-DOMENA/api/revalidate
-```
+- URL: `https://www.petrusicgradnja.com/api/revalidate`
+- Dataset: `production`
+- Metoda: `POST`
+- Događaji: create, update i delete
+- Secret: ista vrijednost kao `SANITY_REVALIDATE_SECRET` na Vercelu
 
-Koristi isti `SANITY_REVALIDATE_SECRET` kao u Vercelu. Odaberi dataset `production` i događaje create, update i delete. Tako će objave u CMS-u osvježavati cache stranice.
+Filtriranje može ostati prazno, a sadržaj zahtjeva u zadanoj JSON projekciji.
+Ako webhook već postoji, ažuriraj ga umjesto stvaranja nepotrebnog duplikata.
+Testiraj objavom izmjene u Studiju i provjeri isporuku u povijesti webhooka te
+prikaz na stranici. Dohvat sadržaja koristi oznaku `sanity` za invalidaciju i
+vremensko osvježavanje kao dodatnu zaštitu; prikaz u pregledniku može kratko
+kasniti zbog cachea.
 
 ## Sanity Studio — backend
 
-Studio se hosta odvojeno od frontenda. Nakon postavljanja repozitorija na GitHubu, lokalno se prijavi u Sanity CLI (`npx sanity login`), zatim pokreni:
+Postojeći Studio i sadržaj ostaju u zasebnom Sanity projektu. Povezivanje
+domene frontenda ne zahtijeva ponovnu objavu Studija. Nakon promjene njegovih
+shema ili konfiguracije Studio se može ponovno objaviti iz korijena repozitorija:
 
 ```sh
 npm run deploy:studio
 ```
 
-Slijedi Sanity CLI za odabir Studio hostnamea i deployment. Studio koristi projekt i dataset definirane u `back/petrusic/sanity.cli.ts`. Ne treba ga deployati na Vercel osim ako se namjerno želi zaseban Vercel projekt za Studio.
+Po potrebi se prethodno prijavi u Sanity CLI. Studio koristi projekt i dataset
+definirane u `back/petrusic/sanity.cli.ts`. Ako se Studio hosta na vlastitoj
+domeni, u Sanity Manageu provjeri da je njegova adresa dopuštena u CORS
+postavkama.
+
+Prije commita provjeri `git status` i potvrdi da `.env.local`, `.env` i drugi
+lokalni tajni podaci nisu među datotekama za commit.
