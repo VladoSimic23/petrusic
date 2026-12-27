@@ -12,6 +12,7 @@ import {
   type TouchEvent,
 } from "react";
 import { useLanguage } from "./language-provider";
+import { isMotionDisabled, useMotionDisabled } from "./motion-preference";
 
 export type ProjectCard = {
   _id: string;
@@ -69,7 +70,7 @@ export default function ProjectsSection({
       : viewAllLink;
   const count = projects.length;
   const [activeProject, setActiveProject] = useState(0);
-  const [autoplayAllowed, setAutoplayAllowed] = useState(false);
+  const autoplayAllowed = !useMotionDisabled();
   const [autoplayOn, setAutoplayOn] = useState(true);
   const [inView, setInView] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -84,14 +85,6 @@ export default function ProjectsSection({
   const hasMany = count > 1;
   const autoplayActive = hasMany && autoplayAllowed && autoplayOn;
   const playing = autoplayActive && inView && !hovered;
-
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setAutoplayAllowed(!query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -118,7 +111,7 @@ export default function ProjectsSection({
 
     rail.scrollTo({
       left: option.offsetLeft - (rail.clientWidth - option.offsetWidth) / 2,
-      behavior: "smooth",
+      behavior: isMotionDisabled() ? "instant" : "smooth",
     });
   }, [activeProject]);
 

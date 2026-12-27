@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { isMotionDisabled } from "./motion-preference";
 
 const revealSelectors = [
   ".sale-page__back",
@@ -34,9 +35,7 @@ const revealSelectors = [
 
 export default function PageMotion() {
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+    if (isMotionDisabled() || !("IntersectionObserver" in window)) {
       return;
     }
 

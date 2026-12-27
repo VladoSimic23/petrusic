@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isMotionDisabled } from "./motion-preference";
 
 type CountUpProps = {
   value: number;
@@ -17,7 +18,7 @@ export default function CountUp({ value, suffix }: CountUpProps) {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (isMotionDisabled()) return;
 
     let frame = 0;
     frame = requestAnimationFrame(() => setDisplay(0));

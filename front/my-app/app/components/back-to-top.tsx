@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "./language-provider";
+import { isMotionDisabled } from "./motion-preference";
 
 export default function BackToTop() {
   const { language } = useLanguage();
@@ -14,9 +15,7 @@ export default function BackToTop() {
       onClick={() =>
         window.scrollTo({
           top: 0,
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
+          behavior: isMotionDisabled() ? "instant" : "smooth",
         })
       }
     >

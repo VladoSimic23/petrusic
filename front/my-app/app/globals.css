@@ -441,56 +441,22 @@ button {
   align-items: center;
 }
 
-.site-header .brand {
-  gap: 16px;
-}
-
-.brand__logo-mark {
-  display: block;
-  width: 60px;
-  height: 60px;
-  flex: none;
-  filter: drop-shadow(0 6px 16px rgb(196 164 123 / 28%));
-}
-
-.brand__logo-text {
+.brand__logo {
   display: block;
   width: auto;
-  height: 44px;
+  height: 54px;
   flex: none;
-  padding-left: 16px;
-  border-left: 1px solid rgb(223 197 161 / 38%);
 }
 
 @media (max-width: 640px) {
-  .site-header .brand {
-    gap: 10px;
-  }
-
-  .brand__logo-mark {
-    width: 44px;
+  .brand__logo {
     height: 44px;
-  }
-
-  .brand__logo-text {
-    height: 32px;
-    padding-left: 8px;
   }
 }
 
 @media (max-width: 340px) {
-  .site-header .brand {
-    gap: 8px;
-  }
-
-  .brand__logo-mark {
-    width: 34px;
+  .brand__logo {
     height: 34px;
-  }
-
-  .brand__logo-text {
-    height: 24px;
-    padding-left: 6px;
   }
 }
 
@@ -801,17 +767,8 @@ button {
     width: calc(100% - 48px);
   }
 
-  .site-header .brand {
-    gap: 10px;
-  }
-
-  .brand__logo-mark {
-    width: 48px;
+  .brand__logo {
     height: 48px;
-  }
-
-  .brand__logo-text {
-    height: 36px;
   }
 
   .primary-nav {
@@ -907,13 +864,8 @@ button {
     animation: header-build-detail 500ms 600ms ease-out backwards;
   }
 
-  .site-header .brand__logo-mark {
+  .site-header .brand__logo {
     animation: header-build-detail 650ms 220ms
-      cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  .site-header .brand__logo-text {
-    animation: header-build-piece 600ms 400ms
       cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
@@ -962,14 +914,16 @@ button {
   }
 }
 
-@media (max-width: 1080px) and (prefers-reduced-motion: no-preference) {
-  .site-header .primary-nav.is-open .primary-nav__list > li {
-    animation: header-build-piece 400ms var(--build-delay, 0ms)
-      cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  .site-header .primary-nav.is-open .contact-link {
-    animation: header-build-detail 450ms 300ms ease-out backwards;
+/* Mobilni navbar (hamburger) nema animacija. */
+@media (max-width: 1080px) {
+  .site-header,
+  .site-header::before,
+  .site-header::after,
+  .site-header *,
+  .site-header *::before,
+  .site-header *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -10954,4 +10908,31 @@ h4 {
   font-feature-settings:
     "kern" 1,
     "liga" 1;
+}
+
+/* ---------- Mobilni prikaz: bez animacija ----------
+   Upit mora ostati usklađen s components/motion-preference.ts. */
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Poslužitelj šalje hero tekst skriven (početak animacije), pa ga
+     prikazujemo odmah, bez čekanja JavaScripta. */
+  .hero__content > *,
+  .hero__footer,
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Elementi koji bez animacije nemaju smisla. */
+  .projects-section .projects-showcase__swipe-hint,
+  .project-detail__hero h1.project-detail__typing::after {
+    display: none;
+  }
 }

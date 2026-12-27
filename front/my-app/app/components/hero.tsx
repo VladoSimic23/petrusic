@@ -7,10 +7,10 @@ import {
   animate,
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
 } from "framer-motion";
 import { useLanguage } from "./language-provider";
+import { useMotionDisabled } from "./motion-preference";
 
 export type CallToAction = {
   label: string;
@@ -48,7 +48,7 @@ export default function Hero({
   english,
 }: HeroContent) {
   const { language } = useLanguage();
-  const reducedMotion = useReducedMotion() === true;
+  const motionDisabled = useMotionDisabled();
   const scanProgress = useMotionValue(0);
   const eyebrowOpacity = useTransform(scanProgress, [0.14, 0.31], [0, 1]);
   const eyebrowY = useTransform(scanProgress, [0.14, 0.31], [14, 0]);
@@ -87,9 +87,7 @@ export default function Hero({
     footerNote ||
     "Gradimo promišljeno. Živimo kvalitetnije.";
   useEffect(() => {
-    scanProgress.set(0);
-
-    if (reducedMotion) {
+    if (motionDisabled) {
       scanProgress.set(1);
       return;
     }
@@ -100,7 +98,7 @@ export default function Hero({
     });
 
     return () => controls.stop();
-  }, [reducedMotion, scanProgress]);
+  }, [motionDisabled, scanProgress]);
 
   return (
     <section id="naslovna" aria-labelledby="hero-title" className="hero">
@@ -127,7 +125,7 @@ export default function Hero({
           style={{
             opacity: eyebrowOpacity,
             y: eyebrowY,
-            willChange: reducedMotion ? "auto" : "transform, opacity",
+            willChange: motionDisabled ? "auto" : "transform, opacity",
           }}
         >
           <span className="eyebrow__line" aria-hidden="true" />
@@ -140,7 +138,7 @@ export default function Hero({
             fontStyle: "italic",
             opacity: titleOpacity,
             y: titleY,
-            willChange: reducedMotion ? "auto" : "transform, opacity",
+            willChange: motionDisabled ? "auto" : "transform, opacity",
           }}
         >
           {titleText}
@@ -152,7 +150,7 @@ export default function Hero({
           style={{
             opacity: descriptionOpacity,
             y: descriptionY,
-            willChange: reducedMotion ? "auto" : "transform, opacity",
+            willChange: motionDisabled ? "auto" : "transform, opacity",
           }}
         >
           {descriptionText}
@@ -161,7 +159,7 @@ export default function Hero({
           style={{
             opacity: ctaOpacity,
             y: ctaY,
-            willChange: reducedMotion ? "auto" : "transform, opacity",
+            willChange: motionDisabled ? "auto" : "transform, opacity",
           }}
         >
           <div className="hero__actions">
@@ -180,7 +178,7 @@ export default function Hero({
         style={{
           opacity: footerOpacity,
           y: footerY,
-          willChange: reducedMotion ? "auto" : "transform, opacity",
+          willChange: motionDisabled ? "auto" : "transform, opacity",
         }}
       >
         <div className="hero__stat">

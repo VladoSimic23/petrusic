@@ -111,19 +111,11 @@ export default function SiteHeader() {
           onClick={closeMenu}
         >
           <Image
-            className="brand__logo-mark"
-            src="/logo-mark.svg"
+            className="brand__logo"
+            src="/logo.svg"
             alt=""
-            width={100}
-            height={100}
-            loading="eager"
-          />
-          <Image
-            className="brand__logo-text"
-            src="/logo-text.svg"
-            alt=""
-            width={260}
-            height={76}
+            width={206}
+            height={54}
             loading="eager"
           />
         </Link>
